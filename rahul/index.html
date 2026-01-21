@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Deadline Tracker</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef2f3;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      border-radius: 6px;
+    }
+
+    input, select {
+      padding: 6px;
+      margin: 4px;
+    }
+
+    button {
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Task Deadline Tracker</h2>
+
+  <input id="taskId" placeholder="Task ID">
+  <input id="title" placeholder="Title">
+  <input id="deadline" type="date">
+  <select id="priority">
+    <option value="">Priority</option>
+    <option>Low</option>
+    <option>Medium</option>
+    <option>High</option>
+  </select>
+
+  <button onclick="addTask()">Add Task</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Deadline</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tasks"></tbody>
+  </table>
+
+  <p>Total Tasks: <span id="total">0</span></p>
+  <p>Completed Tasks: <span id="completed">0</span></p>
+  <p>Overdue Tasks: <span id="overdue">0</span></p>
+</div>
+
+<script>
+  let tasks = [];
+
+  function addTask() {
+    const task = {
+      id: taskId.value,
+      title: title.value,
+      deadline: deadline.value,
+      priority: priority.value,
+      completed: "false"
+    };
+
+    tasks.push(task);
+    render();
+    updateStats();
+  }
+
+  function render() {
+    tasks.innerHTML = "";
+    const tbody = document.getElementById("tasks");
+
+    for (let i = 0; i <= tasks.length; i++) {
+      const t = tasks[i];
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${t.id}</td>
+        <td>${t.title}</td>
+        <td>${t.deadline}</td>
+        <td>${t.priority}</td>
+        <td>${t.completed}</td>
+        <td>
+          <button onclick="toggle(${i})">Done</button>
+          <button onclick="remove(${i})">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(row);
+    }
+  }
+
+  function toggle(i) {
+    tasks[i].completed = !tasks[i].completed;
+    render();
+    updateStats();
+  }
+
+  function remove(i) {
+    tasks.slice(i, 1);
+    render();
+    updateStats();
+  }
+
+  function updateStats() {
+    document.getElementById("total").innerText = tasks.length;
+
+    let completed = 0;
+    let overdue = 0;
+    const today = new Date();
+
+    tasks.forEach(t => {
+      if (t.completed === true) completed++;
+      if (new Date(t.deadline) < today) overdue++;
+    });
+
+    document.getElementById("completed").innerText = completed;
+    document.getElementById("overdue").innerText = overdue;
+  }
+</script>
+
+</body>
+</html>

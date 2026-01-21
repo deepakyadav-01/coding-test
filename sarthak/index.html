@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Marks Analyzer</title>
+  <style>
+    body {
+      background: #ececec;
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    .panel {
+      background: white;
+      padding: 20px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    input {
+      margin: 4px;
+      padding: 6px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #bbb;
+      padding: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="panel">
+  <h2>Student Marks Analyzer</h2>
+
+  <input id="roll" placeholder="Roll No">
+  <input id="name" placeholder="Name">
+  <input id="marks" type="number" placeholder="Marks">
+  <button onclick="add()">Add</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Roll</th>
+        <th>Name</th>
+        <th>Marks</th>
+        <th>Grade</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <p>Average Marks: <span id="avg">0</span></p>
+  <p>Topper: <span id="topper">-</span></p>
+</div>
+
+<script>
+  let students = [];
+
+  function add() {
+    students.push({
+      roll: roll.value,
+      name: name.value,
+      marks: marks.value
+    });
+
+    draw();
+    calc();
+  }
+
+  function grade(m) {
+    if (m > 90) return "A";
+    if (m > 75) return "B";
+    if (m > 60) return "C";
+    return "D";
+  }
+
+  function draw() {
+    rows.innerHTML = "";
+    for (let i = 0; i < students.length; i++) {
+      const s = students[i];
+      rows.innerHTML += `
+        <tr>
+          <td>${s.roll}</td>
+          <td>${s.name}</td>
+          <td>${s.marks}</td>
+          <td>${grade(s.marks)}</td>
+        </tr>
+      `;
+    }
+  }
+
+  function calc() {
+    let sum = 0;
+    let max = 0;
+    let top = "";
+
+    students.forEach(s => {
+      sum += s.marks;
+      if (s.marks > max) {
+        max = s.marks;
+        top = s.name;
+      }
+    });
+
+    avg.innerText = sum / students.length;
+    topper.innerText = top;
+  }
+</script>
+
+</body>
+</html>
