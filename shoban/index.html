@@ -1,105 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-  <title>Expense Splitter</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      background: #f8f9fa;
-      padding: 20px;
-    }
+  <head>
+    <title>Expense Splitter</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #f8f9fa;
+        padding: 20px;
+      }
 
-    .box {
-      background: white;
-      padding: 20px;
-      max-width: 800px;
-      margin: auto;
-    }
+      .box {
+        background: white;
+        padding: 20px;
+        max-width: 800px;
+        margin: auto;
+      }
 
-    input {
-      padding: 6px;
-      margin: 4px;
-    }
+      input {
+        padding: 6px;
+        margin: 4px;
+      }
 
-    table {
-      width: 100%;
-      margin-top: 15px;
-      border-collapse: collapse;
-    }
+      table {
+        width: 100%;
+        margin-top: 15px;
+        border-collapse: collapse;
+      }
 
-    td, th {
-      border: 1px solid #ddd;
-      padding: 8px;
-      text-align: center;
-    }
-  </style>
-</head>
-<body>
+      td,
+      th {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2>Expense Split Calculator</h2>
 
-<div class="box">
-  <h2>Expense Split Calculator</h2>
+      <input id="payer" placeholder="Payer Name" />
+      <input id="amount" type="number" placeholder="Amount" />
+      <input id="members" placeholder="Members (comma separated)" />
+      <button onclick="addExpense()">Add Expense</button>
 
-  <input id="payer" placeholder="Payer Name">
-  <input id="amount" type="number" placeholder="Amount">
-  <input id="members" placeholder="Members (comma separated)">
-  <button onclick="addExpense()">Add Expense</button>
+      <table>
+        <thead>
+          <tr>
+            <th>Payer</th>
+            <th>Amount</th>
+            <th>Members</th>
+            <th>Per Head</th>
+            <th>delte</th>
+          </tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Payer</th>
-        <th>Amount</th>
-        <th>Members</th>
-        <th>Per Head</th>
-      </tr>
-    </thead>
-    <tbody id="list"></tbody>
-  </table>
+      <p>Total Expenses: <span id="total"></span></p>
+    </div>
 
-  <p>Total Expenses: <span id="total">0</span></p>
-</div>
+    <script>
+      let expenses = [];
+      let total = 0;
+  
 
-<script>
-  let expenses = [];
-  let total = 0;
+      function addExpense() {
+        // if member list is empty then he can not add 
+        if (members.value.length != 0 && amount.value > 0) {
+          // i++;
+          const expense = {
+            payer: payer.value,
+            amount: amount.value,
+            members: members.value.split(","),
+            // fix the len property of with adding this (members.value.split(",").length)
+            perHead: amount.value / members.value.split(",").length,
+          };
+          // console.log(members.value.split(","));
 
-  function addExpense() {
-    const expense = {
-      payer: payer.value,
-      amount: amount.value,
-      members: members.value.split(","),
-      perHead: amount.value / members.value.length
-    };
+          expenses.push(expense);
+          // console.log(expenses);
+          
+          render();
+          updateTotal();
+        }
+        else {
+          console.log("please add any member and amount value must be possetive .")
+        }
+      }
 
-    expenses.push(expense);
-    render();
-    updateTotal();
-  }
+      function render() {
+        const tbody = document.getElementById("list");
+        tbody.innerHTML = "";
 
-  function render() {
-    const tbody = document.getElementById("list");
-    tbody.innerHTML = "";
-
-    for (let i in expenses) {
-      const e = expenses[i];
-      tbody.innerHTML += `
+        for (let i in expenses) {
+          // console.log(i);
+          const e = expenses[i];
+          tbody.innerHTML += `
         <tr>
           <td>${e.payer}</td>
           <td>${e.amount}</td>
           <td>${e.members}</td>
           <td>${e.perHead}</td>
+          <td><button onclick="dt(${i})">❌</buton></td>
         </tr>
       `;
-    }
-  }
+        }
+      }
 
-  function updateTotal() {
-    expenses.forEach(e => {
-      total += e.amount;
-    });
-    document.getElementById("total").innerText = total;
-  }
-</script>
+      function dt(i) {
+        alert("asdkfidsag")
+        console.log(i);
+        expenses.splice(i,1)
+        render()
+      }
 
-</body>
+      function updateTotal() {
+
+        const sum = expenses.reduce((acc,e) => 
+          acc + Number(e.amount),0
+
+        )
+
+        console.log(sum);
+        
+        document.getElementById("total").innerText = sum;
+        
+      }
+    </script>
+  </body>
 </html>
