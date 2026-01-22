@@ -45,16 +45,16 @@ Users should be able to:
 
 ## Business Rules (Must Be Enforced)
 
-1. Amount must be a valid positive number
-2. Members list must not be empty
-3. Per-person cost must be calculated correctly
-4. Division by zero must be prevented
-5. String values must be converted to numbers
-6. Total expense must not accumulate incorrectly
-7. Inputs must be validated before adding
-8. Members list must be trimmed and normalized
-9. UI must remain stable after multiple entries
-10. Invalid expenses must not be added
+1. Amount must be a valid positive number ✅
+2. Members list must not be empty ✅
+3. Per-person cost must be calculated correctly ✅
+4. Division by zero must be prevented ✅
+5. String values must be converted to numbers ✅
+6. Total expense must not accumulate incorrectly ✅
+7. Inputs must be validated before adding ✅
+8. Members list must be trimmed and normalized ✅
+9. UI must remain stable after multiple entries ✅
+10. Invalid expenses must not be added ✅
 
 ---
 
